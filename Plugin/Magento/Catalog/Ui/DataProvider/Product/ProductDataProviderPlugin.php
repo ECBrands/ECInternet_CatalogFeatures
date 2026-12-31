@@ -48,6 +48,38 @@ class ProductDataProviderPlugin
     }
 
     /**
+     * Around plugin for addOrder() — intercepts last_purchased_date sort and applies it
+     * directly against the joined alias column instead of going through addAttributeToSort().
+     *
+     * @param \Magento\Catalog\Ui\DataProvider\Product\ProductDataProvider $subject
+     * @param callable                                                     $proceed
+     * @param string                                                       $field
+     * @param string                                                       $direction
+     *
+     * @return void
+     */
+    public function aroundAddOrder(ProductDataProvider $subject, callable $proceed, $field, $direction): void
+    {
+        if ($field !== self::FIELD_NAME) {
+            $proceed($field, $direction);
+            return;
+        }
+
+        /** @var Collection $collection */
+        $collection = $subject->getCollection();
+        if (!$collection instanceof Collection) {
+            $proceed($field, $direction);
+            return;
+        }
+
+        $this->addLastPurchasedDateJoin($collection);
+
+        $collection->getSelect()->order(
+            self::JOIN_ALIAS . '.' . self::FIELD_NAME . ' ' . strtoupper($direction)
+        );
+    }
+
+    /**
      * Around plugin for addFilter() — intercepts the last_purchased_date filter and applies
      * date-range conditions directly against the joined alias column.
      *
