@@ -1,0 +1,24 @@
+<?xml version="1.0"?>
+<!--
+/*
+ * Copyright (C) EC Brands Corporation - All Rights Reserved
+ * Contact Licensing@ECInternet.com for use guidelines
+ */
+-->
+<listing xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Ui:etc/ui_configuration.xsd">
+    <columns name="product_columns">
+        <column name="last_purchased_date"
+                class="Magento\Ui\Component\Listing\Columns\Date"
+                component="Magento_Ui/js/grid/columns/date">
+            <settings>
+                <filter>dateRange</filter>
+                <dataType>date</dataType>
+                <timezone>true</timezone>
+                <label translate="true">Last Purchased Date</label>
+                <sortable>true</sortable>
+                <visible>true</visible>
+            </settings>
+        </column>
+    </columns>
+</listing>
