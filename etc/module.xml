@@ -10,6 +10,7 @@
 	<module name="ECInternet_CatalogFeatures">
 		<sequence>
 			<module name="Magento_Catalog" />
+			<module name="Magento_Sales" />
 			<module name="ECInternet_Base" />
 		</sequence>
 	</module>

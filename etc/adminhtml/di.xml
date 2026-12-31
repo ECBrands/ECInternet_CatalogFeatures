@@ -1,0 +1,15 @@
+<?xml version="1.0"?>
+<!--
+/*
+ * Copyright (C) EC Brands Corporation - All Rights Reserved
+ * Contact Licensing@ECInternet.com for use guidelines
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd">
+	<!-- afterGetCollection() / aroundAddFilter() - Adds Last Purchased Date column to product grid -->
+	<type name="Magento\Catalog\Ui\DataProvider\Product\ProductDataProvider">
+		<plugin name="ecinternet_catalogfeatures-product_last_purchased_date"
+		        type="ECInternet\CatalogFeatures\Plugin\Magento\Catalog\Ui\DataProvider\Product\ProductDataProviderPlugin" />
+	</type>
+</config>
